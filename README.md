@@ -41,7 +41,7 @@ Each result has `claim`, `verdict`, `evidence` and `reason`. Evidence is a polic
 3. Compare each answer claim to each policy statement in word order. An exact normalized match is `SUPPORTED`. Opposite negation is `CONTRADICTED`. A changed number is `NOT_SUPPORTED`.
 4. Ordered word overlap can suggest `PARTIALLY_SUPPORTED`. Unmatched claims are `NOT_SUPPORTED`. Conflicting exact policy statements are also marked `NOT_SUPPORTED` for review.
 
-The three authored examples cover a supported answer, an unsupported addition and a mixed answer. The sample text files also demonstrate a partial review workflow. Tests cover examples, partial matches, negation, numbers, input validation and the CLI.
+The three authored examples cover a supported answer, an unsupported addition and a mixed answer. The sample text files demonstrate a contradiction and an unsupported addition. Tests cover examples, partial matches, negation, numbers, input validation and the CLI.
 
 ## Limits
 
@@ -58,3 +58,4 @@ Add a small labeled set of real policy and answer pairs, then evaluate a sentenc
 **How did you use the coding agent?** Codex was asked to build and test the checker, document its rules and package the project. The final design uses deterministic matching and leaves model-based inference for future work.
 
 **What would you change with more time?** Build a labeled evaluation set to measure errors on paraphrases and exceptions.
+
