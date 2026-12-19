@@ -1,0 +1,12 @@
+{
+  "name": "grounded-checker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A deterministic claim grounding checker for policy answers",
+  "type": "commonjs",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node cli.js",
+    "test": "node --test"
+  }
+}

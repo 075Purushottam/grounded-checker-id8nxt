@@ -58,4 +58,3 @@ Add a small labeled set of real policy and answer pairs, then evaluate a sentenc
 **How did you use the coding agent?** Codex was asked to build and test the checker, document its rules and package the project. The final design uses deterministic matching and leaves model-based inference for future work.
 
 **What would you change with more time?** Build a labeled evaluation set to measure errors on paraphrases and exceptions.
-

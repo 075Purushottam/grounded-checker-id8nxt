@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Supported",
+    "reference": "Refunds are available within 30 days of delivery. Shipping fees are not refundable.",
+    "answer": "A refund is available within 30 days of delivery.",
+    "expected": ["SUPPORTED"]
+  },
+  {
+    "name": "Unsupported",
+    "reference": "Refunds are available within 30 days of delivery. Shipping fees are not refundable.",
+    "answer": "Customers receive a free gift with every refund.",
+    "expected": ["NOT_SUPPORTED"]
+  },
+  {
+    "name": "Mixed",
+    "reference": "Refunds are available within 30 days of delivery. Shipping fees are not refundable.",
+    "answer": "Refunds are available within 30 days of delivery. Shipping fees are refundable.",
+    "expected": ["SUPPORTED", "CONTRADICTED"]
+  }
+]
