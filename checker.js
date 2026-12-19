@@ -88,4 +88,5 @@ function check(reference, answer) {
   return results;
 }
 
-module.exports = { check };
+if (typeof module !== 'undefined' && module.exports) module.exports = { check };
+else globalThis.GroundedChecker = { check };

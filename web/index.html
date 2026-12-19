@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check support answers against a reference policy with an offline, deterministic claim checker.">
+  <title>Grounded Checker</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="checker.js"></script>
+  <script defer src="examples.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M7 9.5 16 5l9 4.5v7c0 5-4.3 8.5-9 10.5-4.7-2-9-5.5-9-10.5v-7Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="m11.5 15.5 3.2 3.2 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span>Grounded Checker</span>
+      </div>
+      <span class="local"><span class="dot"></span> Runs in your browser</span>
+    </div>
+  </header>
+  <main class="container">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="eyebrow">POLICY REVIEW</div>
+      <h1 id="page-title">Check an AI answer</h1>
+      <p>Compare an answer with its reference policy and review the evidence for each claim.</p>
+    </section>
+    <section class="workspace" aria-label="Checker inputs">
+      <div class="toolbar">
+        <div><h2>Inputs</h2><p>Start with an example or paste your own text.</p></div>
+        <div class="examples" id="examples" aria-label="Load an example"></div>
+      </div>
+      <div class="input-grid">
+        <div class="input-card">
+          <label for="reference"><span class="step">01</span> Reference policy</label>
+          <p class="hint" id="reference-hint">The source of truth for the answer.</p>
+          <textarea id="reference" maxlength="12000" aria-describedby="reference-hint" placeholder="Paste the policy text here..."></textarea>
+        </div>
+        <div class="input-card">
+          <label for="answer"><span class="step">02</span> AI answer</label>
+          <p class="hint" id="answer-hint">The response you want to check.</p>
+          <textarea id="answer" maxlength="12000" aria-describedby="answer-hint" placeholder="Paste the answer here..."></textarea>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="primary" id="check-button" type="button">Check claims <span aria-hidden="true">→</span></button>
+        <span class="privacy">Text stays on this device.</span>
+      </div>
+      <p id="error" class="error" role="alert" hidden></p>
+    </section>
+    <section class="results" aria-labelledby="results-title">
+      <div class="results-heading"><div><div class="eyebrow">OUTPUT</div><h2 id="results-title">Claim results</h2></div><span id="result-count" class="count"></span></div>
+      <div id="summary" class="summary" aria-label="Verdict summary"></div>
+      <div id="claims" class="claims" aria-live="polite"></div>
+      <p class="footnote">This lexical checker can miss paraphrases and implied restrictions. Review the cited policy text before relying on a verdict.</p>
+    </section>
+  </main>
+</body>
+</html>

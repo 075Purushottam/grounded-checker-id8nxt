@@ -24,6 +24,16 @@ node cli.js --reference examples/policy.txt --answer examples/answer.txt
 
 Add `--json` for machine-readable output. Use `node cli.js --help` for options. No install, API key or network access is needed. A nonzero exit code indicates an input or command error. Verdicts are returned in the output.
 
+## Web interface
+
+Run `npm run dev` and open the local address printed in the terminal. The browser interface uses the same checker as the CLI. Text is processed on the device.
+
+## Cloudflare Pages
+
+Run `npm run build` to create the static site in `dist/`. In Pages, import the GitHub repository and choose the production branch `main`. Set the build command to `npm run build` and the build output directory to `dist`. No environment variables are required.
+
+For a manual deployment, upload the contents of `dist/` using Pages Direct Upload. A Direct Upload project cannot later switch to Git integration. See the [Cloudflare Pages documentation](https://developers.cloudflare.com/pages/get-started/direct-upload/).
+
 ## Use as a function
 
 ```js
@@ -58,4 +68,3 @@ Add a small labeled set of real policy and answer pairs, then evaluate a sentenc
 **How did you use the coding agent?** Codex was asked to build and test the checker, document its rules and package the project. The final design uses deterministic matching and leaves model-based inference for future work.
 
 **What would you change with more time?** Build a labeled evaluation set to measure errors on paraphrases and exceptions.
-
