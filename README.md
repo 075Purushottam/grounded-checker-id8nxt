@@ -2,6 +2,8 @@
 
 A small, offline checker for support answers against a policy. It returns a verdict and a matching policy excerpt for each sentence or semicolon-separated claim. Built with Node.js 18 or newer and no dependencies.
 
+Try the [live Cloudflare Pages site](https://grounded-checker-id8nxt.pages.dev/).
+
 ## Run
 
 From the project directory, run the three examples with one command.
@@ -32,7 +34,7 @@ Run `npm run dev` and open the local address printed in the terminal. The browse
 
 Run `npm run build` to create the static site in `dist/`. In Pages, import the GitHub repository and choose the production branch `main`. Set the build command to `npm run build` and the build output directory to `dist`. No environment variables are required.
 
-For a manual deployment, upload the contents of `dist/` using Pages Direct Upload. A Direct Upload project cannot later switch to Git integration. See the [Cloudflare Pages documentation](https://developers.cloudflare.com/pages/get-started/direct-upload/).
+The live site uses Pages Direct Upload. After changes, rebuild and upload the contents of `dist/` again. A Direct Upload project cannot later switch to Git integration. See the [Cloudflare Pages documentation](https://developers.cloudflare.com/pages/get-started/direct-upload/).
 
 ## Use as a function
 
@@ -63,7 +65,7 @@ Add a small labeled set of real policy and answer pairs, then evaluate a sentenc
 
 ## Submission notes
 
-**What did you build?** An offline Node.js CLI and function that checks answer claims against a policy and shows supporting excerpts. It includes three examples and automated tests.
+**What did you build?** A browser interface, Node.js CLI and function that check answer claims against a policy and show supporting excerpts. The static interface runs on Cloudflare Pages and processes text on the device.
 
 **How did you use the coding agent?** Codex was asked to build and test the checker, document its rules and package the project. The final design uses deterministic matching and leaves model-based inference for future work.
 
